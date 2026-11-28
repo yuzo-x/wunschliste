@@ -4,21 +4,57 @@
       "id": "97ac0c1805",
       "name": "Minecraft Client",
       "link": "https://www.vape.gg/buy-v4",
-      "description": "Minecraft Client , mit dem code merryzz 30% rabatt \nalso keine 35dollar sondern 24.99dollar"
+      "description": "Minecraft Client , mit dem code merryzz 30% rabatt \nalso keine 35dollar sondern 24.99dollar",
+      "image": "data/images/97ac0c1805.jpg",
+      "price": 22.99
     },
     {
       "id": "cdb2c43fe4",
       "name": "Monopoly Brettspiel",
       "link": "https://www.amazon.de/Monopoly-Basisspiel-Aufbewahrungsfach-größeren-Spielfiguren/dp/B0DNMVCYZ1/ref=sr_1_1_sspa?dib=eyJ2IjoiMSJ9.TIBr4HGKVHlZgcB-iMuQPi45bAW7IMY8ezSSLjvTc1h_ji65o8xLVVepllMB9cj0kQNRveZZt173F3phE2vfmQm7AAdEL2-lWT_jbXO3sZWXoIcd1ksjcm40TvH1N6_zFvAqyxog4YNOen3OFKZsU8-3elHrum39o2i2Lv7iq78Y4U1ZS4YNjVl_7zPmJa59NqmK6ULyAvLURsv9hrk16xS3c17UvytNcvLPcDW64uTpfVLgnT0hVOOxkOKTCNKGGzbrJfpGsKt8lz47gsfo2akod9CW9NoBTircDZo191I.Bx0RnZUdGDlkNhFX6Pydvt7KnRH0rhbJK5b1vIMc-sg&dib_tag=se&keywords=monopol",
       "description": "Klassisches Monopoly (als Brettspiel)",
-      "image": "data/images/cdb2c43fe4.jpg"
+      "image": "data/images/cdb2c43fe4.jpg",
+      "price": 12.0
     },
     {
       "id": "7f116837be",
       "name": "Titanwolf mousepad",
       "link": "https://www.amazon.de/TITANWOLF-900x400x3-Improved-Precision-Surfaces/dp/B0CMXR8J4P/ref=sr_1_4?__mk_de_DE=ÅMÅŽÕÑ&crid=12PWG5H5ZLVLS&dib=eyJ2IjoiMSJ9.-4OodH17SkIwCqGyba712JiQU024F449OU9nWaGw1Rw82atqMSnkAtJNeDtFvOUoB0RUFgvCp4IoQQj0AfF56Qn3E2H77lVQKfIGF4zeps_ZEyPSLaEFq99pgZp7bPqGFD5vEL4B3OnGSVh_8LW_nXY01u3uV6jvaH2MEaTt0MCWZxjnpZeKWTndkIcubYP_37TDhbeLUl9Up98qY5-0rcqhgv3GiG7aSt5uyx8t4UCES2ljzABsa5xrrLZxzRdJgEB5tT7b1oXWvwu5NIDxENjuONu4-SNOP6atcho-HgA.Zt49Pp1lKPKeDsBtjCfY57N9sc3ydu4kZ2y8VLlqaJk&dib_tag",
       "description": "neues mousepad 90cm x 40cm also so wie das akutelle.",
-      "image": "data/images/7f116837be.jpg"
+      "image": "data/images/7f116837be.jpg",
+      "price": 23.39
+    },
+    {
+      "id": "04948c882f",
+      "name": "Monitor Halterung",
+      "link": "https://www.amazon.de/Invision-PC-Monitorhalterung-höhenverstellbar-Doppelarm-Tragkraft-Schwarz/dp/B09CQCYH75?th=1",
+      "description": "monitor halterung für meine monitore.",
+      "image": "data/images/04948c882f.jpg",
+      "price": 33.96
+    },
+    {
+      "id": "02110d7cd1",
+      "name": "Creative Pebble V3 (Lautsprecher)",
+      "link": "https://www.amazon.de/dp/B08F5BQZL8/ref=twister_B09LMVXDX9?_encoding=UTF8&th=1",
+      "description": "kleine lautsprecher mit den man sich handy und auch pc verbinden kann. (in schwarz)",
+      "image": "data/images/02110d7cd1.jpg",
+      "price": 29.99
+    },
+    {
+      "id": "acf7bfefc1",
+      "name": "Gaming Monitor",
+      "price": 113.54,
+      "link": "https://www.easynotebooks.de/TFTBeamer/Monitore/AOC/981603/AOC-Gaming-24G15N2-LED-Monitor-Gaming-61-cm-24?utm_campaign=idealo.de&utm_content=&utm_source=idealo.de&utm_medium=referral&utm_term=&affiliateCode=Idealo",
+      "description": "ein neuer zweiter monitor der dann auf perfekt zu der monitor halterung passen würde. 180 herz",
+      "image": "data/images/acf7bfefc1.jpg"
+    },
+    {
+      "id": "fe53ca0a48",
+      "name": "Neue PC lüfter mit rbg",
+      "price": 25.99,
+      "link": "https://www.amazon.de/PARENT-ARCTIC-P12-RGB-Packs/dp/B0DJD8MJ5S?th=1",
+      "description": "pc lüfter pro dreier pack sind es 25.99 aber würde mir eher 3 von den dreierpacks wünschen also um die 75euro",
+      "image": "data/images/fe53ca0a48.jpg"
     }
   ]
 }
