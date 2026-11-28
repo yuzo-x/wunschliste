@@ -63,7 +63,7 @@
   if (!musicBtn) return;
 
   const label = musicBtn.querySelector('span');
-  const audio = new Audio('music/silent-night.mp3');
+  const audio = new Audio('music/jingle-bells.mp3');
   audio.loop = true;
   audio.volume = 0.5;
   audio.preload = 'none';
