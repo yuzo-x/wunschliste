@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meine Wunschliste</title>
+  <meta name="description" content="Meine Wunschliste zu Weihnachten">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="title-block">
+        <span class="star" aria-hidden="true">✦</span>
+        <div>
+          <h1>Meine Wunschliste</h1>
+          <p class="subtitle">Frohe Weihnachten, hier sind meine Wünsche</p>
+        </div>
+      </div>
+      <button id="add-btn" class="add-btn" type="button" aria-label="Wunsch hinzufügen" title="Wunsch hinzufügen" hidden>+</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <p id="status" class="status">Lade Wünsche …</p>
+    <ul id="wish-list" class="wish-list" aria-live="polite"></ul>
+  </main>
+
+  <footer class="site-footer">✦ Frohe Weihnachten ✦</footer>
+
+  <dialog id="add-dialog" class="dialog" aria-labelledby="dialog-title">
+    <form id="add-form" novalidate>
+      <div class="dialog-head">
+        <h2 id="dialog-title">Neuer Wunsch</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Schließen">×</button>
+      </div>
+
+      <label>
+        <span>Name des Geschenks <span class="req">*</span></span>
+        <input name="name" maxlength="120" autocomplete="off" required>
+      </label>
+
+      <label>
+        <span>Link <span class="opt">(optional)</span></span>
+        <input name="link" type="url" maxlength="500" placeholder="https://…">
+      </label>
+
+      <label>
+        <span>Beschreibung <span class="opt">(optional)</span></span>
+        <textarea name="description" rows="4" maxlength="1000"></textarea>
+      </label>
+
+      <p id="form-error" class="form-error" hidden></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" data-close>Abbrechen</button>
+        <button type="submit" class="btn primary">Hinzufügen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

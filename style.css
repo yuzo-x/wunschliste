@@ -1,0 +1,266 @@
+:root {
+  --pine: #1e4d3b;
+  --pine-dark: #163a2d;
+  --red: #b5302f;
+  --red-dark: #92211f;
+  --gold: #c8a24a;
+  --gold-light: #d8b15c;
+  --cream: #faf6ee;
+  --paper: #ffffff;
+  --ink: #2a2d2b;
+  --muted: #6d736f;
+  --line: #e7e0d0;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(circle at 10% 0%, rgba(30, 77, 59, 0.08), transparent 40%),
+    radial-gradient(circle at 90% 10%, rgba(181, 48, 47, 0.07), transparent 35%);
+  background-attachment: fixed;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(135deg, var(--pine), var(--pine-dark));
+  border-bottom: 4px solid var(--gold);
+}
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1.5px, transparent 2px);
+  background-size: 28px 28px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.header-inner {
+  position: relative;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.title-block { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.star { color: var(--gold); font-size: 2rem; line-height: 1; }
+h1 {
+  margin: 0;
+  font-family: "Mountains of Christmas", "Nunito", cursive;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  line-height: 1.1;
+}
+.subtitle { margin: 4px 0 0; opacity: 0.85; font-size: 0.98rem; }
+
+.add-btn {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  padding: 0 0 4px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--pine-dark);
+  font: inherit;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.add-btn:hover { transform: scale(1.06); background: var(--gold-light); }
+
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* ---------- Liste ---------- */
+.container {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+.status {
+  text-align: center;
+  color: var(--muted);
+  padding: 48px 0;
+  font-size: 1.05rem;
+}
+.wish-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 20px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--red);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(30, 40, 30, 0.05);
+}
+.card:nth-child(3n + 2) { border-top-color: var(--pine); }
+.card:nth-child(3n) { border-top-color: var(--gold); }
+.card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.desc {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.card-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.link {
+  color: var(--red);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 6px 0;
+}
+.link:hover { text-decoration: underline; }
+.delete {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 4px 12px;
+  background: none;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.delete:hover { color: var(--red); border-color: var(--red); }
+
+.site-footer {
+  text-align: center;
+  color: var(--pine);
+  opacity: 0.7;
+  padding: 16px 20px 28px;
+  font-family: "Mountains of Christmas", "Nunito", cursive;
+  font-size: 1.3rem;
+}
+
+/* ---------- Dialog ---------- */
+.dialog {
+  width: min(480px, calc(100vw - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  color: var(--ink);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+.dialog::backdrop {
+  background: rgba(22, 58, 45, 0.55);
+  backdrop-filter: blur(2px);
+}
+.dialog form {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+}
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dialog h2 {
+  margin: 0;
+  font-family: "Mountains of Christmas", "Nunito", cursive;
+  font-size: 2rem;
+  color: var(--pine);
+}
+.icon-btn {
+  padding: 4px 10px;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.dialog label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.req { color: var(--red); }
+.opt { color: var(--muted); font-weight: 400; font-size: 0.85rem; }
+.dialog input,
+.dialog textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #d9d2c2;
+  border-radius: 10px;
+}
+.dialog input:focus,
+.dialog textarea:focus {
+  outline: none;
+  border-color: var(--pine);
+  box-shadow: 0 0 0 3px rgba(30, 77, 59, 0.15);
+}
+.dialog textarea { resize: vertical; min-height: 90px; }
+.form-error { margin: 0; color: var(--red); font-weight: 600; font-size: 0.95rem; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+
+.btn {
+  font: inherit;
+  font-weight: 700;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.btn.primary { background: var(--red); color: #fff; }
+.btn.primary:hover { background: var(--red-dark); }
+.btn.primary:disabled { opacity: 0.6; cursor: wait; }
+.btn.ghost { background: transparent; color: var(--pine); border-color: var(--line); }
+.btn.ghost:hover { background: #f3efe5; }
+
+/* ---------- Phone ---------- */
+@media (max-width: 520px) {
+  .header-inner { padding: 22px 16px; }
+  .star { display: none; }
+  .add-btn { width: 52px; height: 52px; }
+  .container { padding: 24px 16px 40px; }
+}
