@@ -1,15 +1,16 @@
 :root {
-  --pine: #1e4d3b;
-  --pine-dark: #163a2d;
-  --red: #b5302f;
-  --red-dark: #92211f;
-  --gold: #c8a24a;
-  --gold-light: #d8b15c;
-  --cream: #faf6ee;
-  --paper: #ffffff;
-  --ink: #2a2d2b;
-  --muted: #6d736f;
-  --line: #e7e0d0;
+  --night: #15263d;
+  --night-2: #23406a;
+  --ice: #9fd0ee;
+  --ice-light: #d6ecfa;
+  --frost: #eef4f9;
+  --snow: #ffffff;
+  --line: #d4e1ec;
+  --ink: #1c2838;
+  --muted: #5e6f83;
+  --accent: #2c6aa0;
+  --accent-dark: #1f5282;
+  --red: #c4423b;
   --radius: 14px;
 }
 
@@ -21,30 +22,39 @@ body {
   min-height: 100vh;
   font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--ink);
-  background-color: var(--cream);
+  background-color: var(--frost);
   background-image:
-    radial-gradient(circle at 10% 0%, rgba(30, 77, 59, 0.08), transparent 40%),
-    radial-gradient(circle at 90% 10%, rgba(181, 48, 47, 0.07), transparent 35%);
+    radial-gradient(circle at 12% 0%, rgba(159, 208, 238, 0.35), transparent 40%),
+    radial-gradient(circle at 92% 22%, rgba(44, 106, 160, 0.10), transparent 40%);
   background-attachment: fixed;
   display: flex;
   flex-direction: column;
 }
 
+/* Schnee liegt ganz oben über der Seite, lässt Klicks aber durch */
+#snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
 /* ---------- Header ---------- */
 .site-header {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  z-index: 2;
   color: #fff;
-  background: linear-gradient(135deg, var(--pine), var(--pine-dark));
-  border-bottom: 4px solid var(--gold);
+  background: linear-gradient(160deg, var(--night), var(--night-2));
+  border-bottom: 3px solid var(--ice);
 }
 .site-header::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1.5px, transparent 2px);
+  border-radius: inherit;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.5px, transparent 2px);
   background-size: 28px 28px;
-  opacity: 0.6;
   pointer-events: none;
 }
 .header-inner {
@@ -58,7 +68,7 @@ body {
   gap: 16px;
 }
 .title-block { display: flex; align-items: center; gap: 14px; min-width: 0; }
-.star { color: var(--gold); font-size: 2rem; line-height: 1; }
+.star { color: var(--ice); font-size: 1.8rem; line-height: 1; }
 h1 {
   margin: 0;
   font-family: "Mountains of Christmas", "Nunito", cursive;
@@ -67,6 +77,41 @@ h1 {
   line-height: 1.1;
 }
 .subtitle { margin: 4px 0 0; opacity: 0.85; font-size: 0.98rem; }
+
+/* Weihnachtsmütze auf dem M */
+.hat-m { position: relative; display: inline-block; }
+.hat {
+  position: absolute;
+  left: -0.14em;
+  top: -0.62em;
+  width: 0.95em;
+  height: auto;
+  overflow: visible;
+  transform: rotate(-16deg);
+  transform-origin: 40% 90%;
+  pointer-events: none;
+}
+.hat .cone { fill: var(--red); }
+.hat .brim,
+.hat .pom { fill: #ffffff; }
+
+.header-actions { display: flex; align-items: center; gap: 12px; }
+
+.music-btn {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 9px 16px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.music-btn::before { content: "♪ "; color: var(--ice); }
+.music-btn[aria-pressed="true"] { background: rgba(255, 255, 255, 0.22); }
+.music-btn:hover { background: rgba(255, 255, 255, 0.18); }
 
 .add-btn {
   flex: none;
@@ -77,23 +122,25 @@ h1 {
   padding: 0 0 4px;
   border: 0;
   border-radius: 50%;
-  background: var(--gold);
-  color: var(--pine-dark);
+  background: linear-gradient(180deg, var(--ice-light), var(--ice));
+  color: var(--night);
   font: inherit;
   font-size: 2rem;
   font-weight: 700;
   line-height: 1;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-  transition: transform 0.15s ease, background-color 0.15s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease;
 }
-.add-btn:hover { transform: scale(1.06); background: var(--gold-light); }
+.add-btn:hover { transform: scale(1.06); }
 
-:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--ice); outline-offset: 2px; }
 
 /* ---------- Liste ---------- */
 .container {
   flex: 1;
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 960px;
   margin: 0 auto;
@@ -117,15 +164,25 @@ h1 {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 20px 20px 16px;
-  background: var(--paper);
+  padding: 0 20px 16px;
+  overflow: hidden;
+  background: var(--snow);
   border: 1px solid var(--line);
-  border-top: 4px solid var(--red);
+  border-top: 4px solid var(--night-2);
   border-radius: var(--radius);
-  box-shadow: 0 2px 8px rgba(30, 40, 30, 0.05);
+  box-shadow: 0 2px 10px rgba(21, 38, 61, 0.07);
 }
-.card:nth-child(3n + 2) { border-top-color: var(--pine); }
-.card:nth-child(3n) { border-top-color: var(--gold); }
+.card:nth-child(3n + 2) { border-top-color: var(--accent); }
+.card:nth-child(3n) { border-top-color: var(--ice); }
+.card img {
+  display: block;
+  width: calc(100% + 40px);
+  margin: 0 -20px 6px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--ice-light);
+}
+.card:not(:has(img)) { padding-top: 20px; }
 .card h3 {
   margin: 0;
   font-size: 1.15rem;
@@ -149,7 +206,7 @@ h1 {
   gap: 8px;
 }
 .link {
-  color: var(--red);
+  color: var(--accent);
   font-weight: 700;
   text-decoration: none;
   padding: 6px 0;
@@ -168,8 +225,10 @@ h1 {
 .delete:hover { color: var(--red); border-color: var(--red); }
 
 .site-footer {
+  position: relative;
+  z-index: 1;
   text-align: center;
-  color: var(--pine);
+  color: var(--night-2);
   opacity: 0.7;
   padding: 16px 20px 28px;
   font-family: "Mountains of Christmas", "Nunito", cursive;
@@ -179,14 +238,16 @@ h1 {
 /* ---------- Dialog ---------- */
 .dialog {
   width: min(480px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
   padding: 0;
   border: 0;
   border-radius: 18px;
   color: var(--ink);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow: auto;
 }
 .dialog::backdrop {
-  background: rgba(22, 58, 45, 0.55);
+  background: rgba(21, 38, 61, 0.55);
   backdrop-filter: blur(2px);
 }
 .dialog form {
@@ -203,7 +264,7 @@ h1 {
   margin: 0;
   font-family: "Mountains of Christmas", "Nunito", cursive;
   font-size: 2rem;
-  color: var(--pine);
+  color: var(--night-2);
 }
 .icon-btn {
   padding: 4px 10px;
@@ -215,7 +276,8 @@ h1 {
   line-height: 1;
   cursor: pointer;
 }
-.dialog label {
+.dialog label,
+.image-field {
   display: grid;
   gap: 6px;
   font-weight: 600;
@@ -223,23 +285,54 @@ h1 {
 }
 .req { color: var(--red); }
 .opt { color: var(--muted); font-weight: 400; font-size: 0.85rem; }
-.dialog input,
+.dialog input[type="text"],
+.dialog input:not([type]),
+.dialog input[type="url"],
 .dialog textarea {
   font: inherit;
   font-weight: 400;
   padding: 10px 12px;
   color: var(--ink);
   background: #fff;
-  border: 1px solid #d9d2c2;
+  border: 1px solid #c3d2df;
   border-radius: 10px;
 }
-.dialog input:focus,
+.dialog input:not([type="file"]):focus,
 .dialog textarea:focus {
   outline: none;
-  border-color: var(--pine);
-  box-shadow: 0 0 0 3px rgba(30, 77, 59, 0.15);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(44, 106, 160, 0.18);
+}
+.dialog input[type="file"] {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--muted);
 }
 .dialog textarea { resize: vertical; min-height: 90px; }
+.preview-wrap {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+.preview-wrap img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.link-btn {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--red);
+  cursor: pointer;
+}
+.link-btn:hover { text-decoration: underline; }
 .form-error { margin: 0; color: var(--red); font-weight: 600; font-size: 0.95rem; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
 
@@ -251,16 +344,21 @@ h1 {
   border-radius: 999px;
   cursor: pointer;
 }
-.btn.primary { background: var(--red); color: #fff; }
-.btn.primary:hover { background: var(--red-dark); }
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-dark); }
 .btn.primary:disabled { opacity: 0.6; cursor: wait; }
-.btn.ghost { background: transparent; color: var(--pine); border-color: var(--line); }
-.btn.ghost:hover { background: #f3efe5; }
+.btn.ghost { background: transparent; color: var(--accent-dark); border-color: var(--line); }
+.btn.ghost:hover { background: #e9f1f8; }
 
-/* ---------- Phone ---------- */
+/* ---------- Handy ---------- */
 @media (max-width: 520px) {
   .header-inner { padding: 22px 16px; }
   .star { display: none; }
   .add-btn { width: 52px; height: 52px; }
+  .music-btn { padding: 8px 12px; font-size: 0.85rem; }
   .container { padding: 24px 16px 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #snow { display: none; }
 }

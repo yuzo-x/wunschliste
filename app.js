@@ -5,6 +5,7 @@
   // Auf GitHub Pages ist die Liste nur zum Anschauen.
   const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   const isSafeUrl = (url) => /^https?:\/\//i.test(url);
+  const MAX_SOURCE_BYTES = 15 * 1024 * 1024;
 
   const listEl = document.getElementById('wish-list');
   const statusEl = document.getElementById('status');
@@ -13,8 +14,12 @@
   const form = document.getElementById('add-form');
   const errorEl = document.getElementById('form-error');
   const submitBtn = form.querySelector('[type="submit"]');
+  const imageInput = document.getElementById('image-input');
+  const previewWrap = document.getElementById('preview-wrap');
+  const previewImg = document.getElementById('preview');
 
   let wishes = [];
+  let pendingImage = null; // Bild als Data-URL, wird beim Speichern mitgeschickt
 
   async function load() {
     try {
@@ -45,6 +50,14 @@
   function createCard(wish) {
     const li = document.createElement('li');
     li.className = 'card';
+
+    if (wish.image) {
+      const img = document.createElement('img');
+      img.src = wish.image;
+      img.alt = wish.name;
+      img.loading = 'lazy';
+      li.append(img);
+    }
 
     const title = document.createElement('h3');
     title.textContent = wish.name;
@@ -111,8 +124,58 @@
     errorEl.hidden = false;
   }
 
+  // Bild verkleinern (max. 1200 px, JPEG), damit es schnell hochgeladen wird.
+  function readImage(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 1200 / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        resolve(canvas.toDataURL('image/jpeg', 0.85));
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error('Das Bild konnte nicht gelesen werden.'));
+      };
+      img.src = url;
+    });
+  }
+
+  function clearImage() {
+    pendingImage = null;
+    imageInput.value = '';
+    previewImg.removeAttribute('src');
+    previewWrap.hidden = true;
+  }
+
+  imageInput.addEventListener('change', async () => {
+    const file = imageInput.files[0];
+    if (!file) return clearImage();
+    if (file.size > MAX_SOURCE_BYTES) {
+      clearImage();
+      return showError('Das Bild ist zu groß (max. 15 MB).');
+    }
+    try {
+      pendingImage = await readImage(file);
+      previewImg.src = pendingImage;
+      previewWrap.hidden = false;
+      errorEl.hidden = true;
+    } catch (err) {
+      clearImage();
+      showError(err.message);
+    }
+  });
+
+  document.getElementById('remove-image').addEventListener('click', clearImage);
+
   addBtn.addEventListener('click', () => {
     form.reset();
+    clearImage();
     errorEl.hidden = true;
     dialog.showModal();
     form.elements.name.focus();
@@ -134,6 +197,7 @@
       name: String(data.get('name') || '').trim(),
       link: String(data.get('link') || '').trim(),
       description: String(data.get('description') || '').trim(),
+      image: pendingImage || '',
     };
 
     if (!wish.name) return showError('Bitte gib einen Namen ein.');

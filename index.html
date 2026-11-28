@@ -11,16 +11,23 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
   <header class="site-header">
     <div class="header-inner">
       <div class="title-block">
-        <span class="star" aria-hidden="true">✦</span>
+        <span class="star" aria-hidden="true">❄</span>
         <div>
-          <h1>Meine Wunschliste</h1>
+          <h1><span class="hat-m">M<svg class="hat" viewBox="0 0 60 50" aria-hidden="true"><path class="cone" d="M6 38 C10 20 28 9 50 3 C47 15 45 27 53 37 Z"/><rect class="brim" x="3" y="33" width="54" height="13" rx="6.5"/><circle class="pom" cx="50" cy="4" r="6"/></svg></span>eine Wunschliste</h1>
           <p class="subtitle">Frohe Weihnachten, hier sind meine Wünsche</p>
         </div>
       </div>
-      <button id="add-btn" class="add-btn" type="button" aria-label="Wunsch hinzufügen" title="Wunsch hinzufügen" hidden>+</button>
+      <div class="header-actions">
+        <button id="music-btn" class="music-btn" type="button" aria-pressed="false">
+          <span>Musik an</span>
+        </button>
+        <button id="add-btn" class="add-btn" type="button" aria-label="Wunsch hinzufügen" title="Wunsch hinzufügen" hidden>+</button>
+      </div>
     </div>
   </header>
 
@@ -29,7 +36,7 @@
     <ul id="wish-list" class="wish-list" aria-live="polite"></ul>
   </main>
 
-  <footer class="site-footer">✦ Frohe Weihnachten ✦</footer>
+  <footer class="site-footer">❄ Frohe Weihnachten ❄</footer>
 
   <dialog id="add-dialog" class="dialog" aria-labelledby="dialog-title">
     <form id="add-form" novalidate>
@@ -53,6 +60,15 @@
         <textarea name="description" rows="4" maxlength="1000"></textarea>
       </label>
 
+      <div class="image-field">
+        <span class="field-label">Bild <span class="opt">(optional)</span></span>
+        <input id="image-input" name="image" type="file" accept="image/jpeg,image/png,image/webp">
+        <div id="preview-wrap" class="preview-wrap" hidden>
+          <img id="preview" alt="Vorschau des Bildes">
+          <button type="button" id="remove-image" class="link-btn">Bild entfernen</button>
+        </div>
+      </div>
+
       <p id="form-error" class="form-error" hidden></p>
 
       <div class="dialog-actions">
@@ -62,6 +78,7 @@
     </form>
   </dialog>
 
+  <script src="effects.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
