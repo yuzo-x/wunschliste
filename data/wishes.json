@@ -1,3 +1,24 @@
 {
-  "wishes": []
+  "wishes": [
+    {
+      "id": "97ac0c1805",
+      "name": "Minecraft Client",
+      "link": "https://www.vape.gg/buy-v4",
+      "description": "Minecraft Client , mit dem code merryzz 30% rabatt \nalso keine 35dollar sondern 24.99dollar"
+    },
+    {
+      "id": "cdb2c43fe4",
+      "name": "Monopoly Brettspiel",
+      "link": "https://www.amazon.de/Monopoly-Basisspiel-Aufbewahrungsfach-größeren-Spielfiguren/dp/B0DNMVCYZ1/ref=sr_1_1_sspa?dib=eyJ2IjoiMSJ9.TIBr4HGKVHlZgcB-iMuQPi45bAW7IMY8ezSSLjvTc1h_ji65o8xLVVepllMB9cj0kQNRveZZt173F3phE2vfmQm7AAdEL2-lWT_jbXO3sZWXoIcd1ksjcm40TvH1N6_zFvAqyxog4YNOen3OFKZsU8-3elHrum39o2i2Lv7iq78Y4U1ZS4YNjVl_7zPmJa59NqmK6ULyAvLURsv9hrk16xS3c17UvytNcvLPcDW64uTpfVLgnT0hVOOxkOKTCNKGGzbrJfpGsKt8lz47gsfo2akod9CW9NoBTircDZo191I.Bx0RnZUdGDlkNhFX6Pydvt7KnRH0rhbJK5b1vIMc-sg&dib_tag=se&keywords=monopol",
+      "description": "Klassisches Monopoly (als Brettspiel)",
+      "image": "data/images/cdb2c43fe4.jpg"
+    },
+    {
+      "id": "7f116837be",
+      "name": "Titanwolf mousepad",
+      "link": "https://www.amazon.de/TITANWOLF-900x400x3-Improved-Precision-Surfaces/dp/B0CMXR8J4P/ref=sr_1_4?__mk_de_DE=ÅMÅŽÕÑ&crid=12PWG5H5ZLVLS&dib=eyJ2IjoiMSJ9.-4OodH17SkIwCqGyba712JiQU024F449OU9nWaGw1Rw82atqMSnkAtJNeDtFvOUoB0RUFgvCp4IoQQj0AfF56Qn3E2H77lVQKfIGF4zeps_ZEyPSLaEFq99pgZp7bPqGFD5vEL4B3OnGSVh_8LW_nXY01u3uV6jvaH2MEaTt0MCWZxjnpZeKWTndkIcubYP_37TDhbeLUl9Up98qY5-0rcqhgv3GiG7aSt5uyx8t4UCES2ljzABsa5xrrLZxzRdJgEB5tT7b1oXWvwu5NIDxENjuONu4-SNOP6atcho-HgA.Zt49Pp1lKPKeDsBtjCfY57N9sc3ydu4kZ2y8VLlqaJk&dib_tag",
+      "description": "neues mousepad 90cm x 40cm also so wie das akutelle.",
+      "image": "data/images/7f116837be.jpg"
+    }
+  ]
 }
