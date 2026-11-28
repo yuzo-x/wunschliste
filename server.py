@@ -73,6 +73,20 @@ def delete_image(image_path):
         pass
 
 
+def validate_fields(data):
+    """Prüft Name, Link und Beschreibung. Gibt (felder, fehler) zurück."""
+    name = str(data.get("name", "")).strip()
+    link = str(data.get("link", "")).strip()
+    description = str(data.get("description", "")).strip()
+    if not name:
+        return None, "Bitte gib einen Namen ein."
+    if len(name) > MAX_LEN["name"] or len(link) > MAX_LEN["link"] or len(description) > MAX_LEN["description"]:
+        return None, "Einer der Texte ist zu lang."
+    if link and not link.lower().startswith(("http://", "https://")):
+        return None, "Der Link muss mit https:// beginnen."
+    return {"name": name, "link": link, "description": description}, None
+
+
 class Handler(SimpleHTTPRequestHandler):
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".webp": "image/webp"}
 
@@ -91,6 +105,26 @@ class Handler(SimpleHTTPRequestHandler):
     def _path(self):
         return urlparse(self.path).path
 
+    def _read_body(self):
+        """Liest die JSON-Anfrage. Gibt (daten, fehler) zurück."""
+        length = int(self.headers.get("Content-Length", 0) or 0)
+        if length > MAX_BODY:
+            return None, (413, "Das Bild ist zu groß (max. 5 MB).")
+        try:
+            data = json.loads(self.rfile.read(length) or b"{}")
+        except (ValueError, json.JSONDecodeError):
+            return None, (400, "Ungültige Daten")
+        if not isinstance(data, dict):
+            return None, (400, "Ungültige Daten")
+        return data, None
+
+    def _wish_id(self):
+        """ID aus /api/wishes/<id>, sonst None."""
+        path = self._path()
+        if not path.startswith(API_PREFIX + "/"):
+            return None
+        return unquote(path[len(API_PREFIX) + 1:])
+
     def do_GET(self):
         if self._path().startswith(API_PREFIX):
             with LOCK:
@@ -107,33 +141,15 @@ class Handler(SimpleHTTPRequestHandler):
         if self._path() != API_PREFIX:
             self._json(404, {"error": "Nicht gefunden"})
             return
-        length = int(self.headers.get("Content-Length", 0) or 0)
-        if length > MAX_BODY:
-            self._json(413, {"error": "Das Bild ist zu groß (max. 5 MB)."})
+        data, err = self._read_body()
+        if err:
+            self._json(err[0], {"error": err[1]})
             return
-        try:
-            data = json.loads(self.rfile.read(length) or b"{}")
-        except (ValueError, json.JSONDecodeError):
-            self._json(400, {"error": "Ungültige Daten"})
+        fields, err = validate_fields(data)
+        if err:
+            self._json(400, {"error": err})
             return
-        if not isinstance(data, dict):
-            self._json(400, {"error": "Ungültige Daten"})
-            return
-
-        name = str(data.get("name", "")).strip()
-        link = str(data.get("link", "")).strip()
-        description = str(data.get("description", "")).strip()
         image = data.get("image") or ""
-
-        if not name:
-            self._json(400, {"error": "Bitte gib einen Namen ein."})
-            return
-        if len(name) > MAX_LEN["name"] or len(link) > MAX_LEN["link"] or len(description) > MAX_LEN["description"]:
-            self._json(400, {"error": "Einer der Texte ist zu lang."})
-            return
-        if link and not link.lower().startswith(("http://", "https://")):
-            self._json(400, {"error": "Der Link muss mit https:// beginnen."})
-            return
         if not isinstance(image, str):
             self._json(400, {"error": "Ungültige Daten"})
             return
@@ -147,19 +163,63 @@ class Handler(SimpleHTTPRequestHandler):
                 self._json(400, {"error": str(e)})
                 return
 
-        wish = {"id": wish_id, "name": name, "link": link, "description": description, "image": image_path}
+        wish = {"id": wish_id, **fields, "image": image_path}
         with LOCK:
             wishes = read_wishes()
             wishes.append(wish)
             write_wishes(wishes)
         self._json(201, {"wish": wish})
 
-    def do_DELETE(self):
-        path = self._path()
-        if not path.startswith(API_PREFIX + "/"):
+    def do_PUT(self):
+        wish_id = self._wish_id()
+        if not wish_id:
             self._json(404, {"error": "Nicht gefunden"})
             return
-        wish_id = unquote(path[len(API_PREFIX) + 1:])
+        data, err = self._read_body()
+        if err:
+            self._json(err[0], {"error": err[1]})
+            return
+        fields, err = validate_fields(data)
+        if err:
+            self._json(400, {"error": err})
+            return
+
+        with LOCK:
+            wishes = read_wishes()
+            target = next((w for w in wishes if w.get("id") == wish_id), None)
+            if target is None:
+                self._json(404, {"error": "Wunsch nicht gefunden"})
+                return
+
+            # "image" fehlt: Bild bleibt. null oder "": Bild wird entfernt. Data-URL: neues Bild.
+            if "image" in data:
+                new_image = data.get("image") or ""
+                if not isinstance(new_image, str):
+                    self._json(400, {"error": "Ungültige Daten"})
+                    return
+                old_image = target.get("image", "")
+                if new_image:
+                    try:
+                        new_path = save_image(wish_id, new_image)
+                    except ValueError as e:
+                        self._json(400, {"error": str(e)})
+                        return
+                    target["image"] = new_path
+                    if old_image and old_image != new_path:
+                        delete_image(old_image)
+                else:
+                    delete_image(old_image)
+                    target["image"] = ""
+
+            target.update(fields)
+            write_wishes(wishes)
+        self._json(200, {"wish": target})
+
+    def do_DELETE(self):
+        wish_id = self._wish_id()
+        if not wish_id:
+            self._json(404, {"error": "Nicht gefunden"})
+            return
         with LOCK:
             wishes = read_wishes()
             target = next((w for w in wishes if w.get("id") == wish_id), None)

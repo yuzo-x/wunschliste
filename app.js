@@ -1,7 +1,7 @@
 (() => {
   const DATA_URL = 'data/wishes.json';
   const API_URL = '/api/wishes';
-  // "+" und "Löschen" gibt es nur, wenn die Seite vom eigenen Rechner (lokaler Server) kommt.
+  // "+", "Bearbeiten" und "Löschen" gibt es nur, wenn die Seite vom eigenen Rechner (lokaler Server) kommt.
   // Auf GitHub Pages ist die Liste nur zum Anschauen.
   const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   const isSafeUrl = (url) => /^https?:\/\//i.test(url);
@@ -11,15 +11,18 @@
   const statusEl = document.getElementById('status');
   const addBtn = document.getElementById('add-btn');
   const dialog = document.getElementById('add-dialog');
+  const dialogTitle = document.getElementById('dialog-title');
   const form = document.getElementById('add-form');
   const errorEl = document.getElementById('form-error');
-  const submitBtn = form.querySelector('[type="submit"]');
+  const submitBtn = document.getElementById('submit-btn');
   const imageInput = document.getElementById('image-input');
   const previewWrap = document.getElementById('preview-wrap');
   const previewImg = document.getElementById('preview');
 
   let wishes = [];
-  let pendingImage = null; // Bild als Data-URL, wird beim Speichern mitgeschickt
+  let editingId = null; // null = neuer Wunsch, sonst ID des bearbeiteten Wunsches
+  // Bildstatus: undefined = unverändert, null = entfernt, String = neues Bild (Data-URL)
+  let imageChange = undefined;
 
   async function load() {
     try {
@@ -84,23 +87,34 @@
     }
 
     if (isLocal) {
+      const actions = document.createElement('div');
+      actions.className = 'card-actions';
+
+      const edit = document.createElement('button');
+      edit.type = 'button';
+      edit.className = 'delete';
+      edit.textContent = 'Bearbeiten';
+      edit.addEventListener('click', () => openDialog(wish));
+
       const del = document.createElement('button');
       del.type = 'button';
       del.className = 'delete';
       del.textContent = 'Löschen';
       del.addEventListener('click', () => removeWish(wish));
-      footer.append(del);
+
+      actions.append(edit, del);
+      footer.append(actions);
     }
 
     if (footer.childElementCount) li.append(footer);
     return li;
   }
 
-  async function saveWish(wish) {
-    const res = await fetch(API_URL, {
-      method: 'POST',
+  async function sendWish(method, url, body) {
+    const res = await fetch(url, {
+      method,
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(wish),
+      body: JSON.stringify(body),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || 'Speichern hat nicht funktioniert.');
@@ -146,40 +160,65 @@
     });
   }
 
-  function clearImage() {
-    pendingImage = null;
+  function showPreview(src) {
+    previewImg.src = src;
+    previewWrap.hidden = false;
+  }
+
+  function clearImageInput() {
     imageInput.value = '';
-    previewImg.removeAttribute('src');
+  }
+
+  // Öffnet den Dialog: ohne Wunsch für "neu", mit Wunsch zum Bearbeiten.
+  function openDialog(wish = null) {
+    form.reset();
+    clearImageInput();
+    errorEl.hidden = true;
+    imageChange = undefined;
     previewWrap.hidden = true;
+
+    if (wish) {
+      editingId = wish.id;
+      dialogTitle.textContent = 'Wunsch bearbeiten';
+      submitBtn.textContent = 'Speichern';
+      form.elements.name.value = wish.name;
+      form.elements.link.value = wish.link || '';
+      form.elements.description.value = wish.description || '';
+      if (wish.image) showPreview(wish.image);
+    } else {
+      editingId = null;
+      dialogTitle.textContent = 'Neuer Wunsch';
+      submitBtn.textContent = 'Hinzufügen';
+    }
+    dialog.showModal();
+    form.elements.name.focus();
   }
 
   imageInput.addEventListener('change', async () => {
     const file = imageInput.files[0];
-    if (!file) return clearImage();
+    if (!file) return;
     if (file.size > MAX_SOURCE_BYTES) {
-      clearImage();
+      clearImageInput();
       return showError('Das Bild ist zu groß (max. 15 MB).');
     }
     try {
-      pendingImage = await readImage(file);
-      previewImg.src = pendingImage;
-      previewWrap.hidden = false;
+      imageChange = await readImage(file);
+      showPreview(imageChange);
       errorEl.hidden = true;
     } catch (err) {
-      clearImage();
+      clearImageInput();
       showError(err.message);
     }
   });
 
-  document.getElementById('remove-image').addEventListener('click', clearImage);
-
-  addBtn.addEventListener('click', () => {
-    form.reset();
-    clearImage();
-    errorEl.hidden = true;
-    dialog.showModal();
-    form.elements.name.focus();
+  document.getElementById('remove-image').addEventListener('click', () => {
+    imageChange = null; // beim Speichern wird das Bild entfernt
+    clearImageInput();
+    previewImg.removeAttribute('src');
+    previewWrap.hidden = true;
   });
+
+  addBtn.addEventListener('click', () => openDialog());
 
   dialog.querySelectorAll('[data-close]').forEach((btn) =>
     btn.addEventListener('click', () => dialog.close())
@@ -193,20 +232,26 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const data = new FormData(form);
-    const wish = {
+    const fields = {
       name: String(data.get('name') || '').trim(),
       link: String(data.get('link') || '').trim(),
       description: String(data.get('description') || '').trim(),
-      image: pendingImage || '',
     };
 
-    if (!wish.name) return showError('Bitte gib einen Namen ein.');
-    if (wish.link && !isSafeUrl(wish.link)) return showError('Der Link muss mit https:// beginnen.');
+    if (!fields.name) return showError('Bitte gib einen Namen ein.');
+    if (fields.link && !isSafeUrl(fields.link)) return showError('Der Link muss mit https:// beginnen.');
 
     submitBtn.disabled = true;
     try {
-      const saved = await saveWish(wish);
-      wishes.push(saved);
+      if (editingId) {
+        // Bild nur mitschicken, wenn es geändert wurde (null = entfernen).
+        const body = imageChange === undefined ? fields : { ...fields, image: imageChange };
+        const updated = await sendWish('PUT', `${API_URL}/${encodeURIComponent(editingId)}`, body);
+        wishes = wishes.map((w) => (w.id === editingId ? updated : w));
+      } else {
+        const created = await sendWish('POST', API_URL, { ...fields, image: typeof imageChange === 'string' ? imageChange : '' });
+        wishes.push(created);
+      }
       render();
       dialog.close();
     } catch (err) {
