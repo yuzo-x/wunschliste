@@ -8,9 +8,11 @@
   const priceFormat = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' });
   const formatPrice = (value) => (typeof value === 'number' ? priceFormat.format(value) : 'Preis fehlt');
 
-  // "29,99" oder "29.99" -> 29.99; null bei ungültiger Eingabe
+  // "29,99", "1.234,50" oder "29.99" -> Zahl; null bei ungültiger Eingabe
   function parsePrice(text) {
-    const n = Number(String(text).replace(/\s|€/g, '').replace(',', '.'));
+    let s = String(text).replace(/\s|€/g, '');
+    if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+    const n = Number(s);
     return Number.isFinite(n) && n > 0 && n <= 100000 ? Math.round(n * 100) / 100 : null;
   }
   const MAX_SOURCE_BYTES = 15 * 1024 * 1024;

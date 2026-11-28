@@ -81,7 +81,9 @@ def parse_price(value):
     if isinstance(value, (int, float)):
         number = float(value)
     else:
-        text = str(value).strip().replace("€", "").replace(" ", "").replace(",", ".")
+        text = str(value).strip().replace("€", "").replace(" ", "")
+        if "," in text:  # deutsche Schreibweise: "1.234,50" -> "1234.50"
+            text = text.replace(".", "").replace(",", ".")
         try:
             number = float(text)
         except ValueError:
