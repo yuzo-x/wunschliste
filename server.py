@@ -8,6 +8,7 @@ Der Server lauscht nur auf 127.0.0.1, ist also nicht im Netzwerk erreichbar.
 """
 import base64
 import json
+import math
 import os
 import re
 import threading
@@ -73,18 +74,40 @@ def delete_image(image_path):
         pass
 
 
+def parse_price(value):
+    """Wandelt einen Preis (z. B. "29,99" oder 29.99) in eine Zahl um. None = ungültig."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        number = float(value)
+    else:
+        text = str(value).strip().replace("€", "").replace(" ", "").replace(",", ".")
+        try:
+            number = float(text)
+        except ValueError:
+            return None
+    if not math.isfinite(number) or not (0 < number <= 100000):
+        return None
+    return round(number, 2)
+
+
 def validate_fields(data):
-    """Prüft Name, Link und Beschreibung. Gibt (felder, fehler) zurück."""
+    """Prüft Name, Preis, Link und Beschreibung. Gibt (felder, fehler) zurück."""
     name = str(data.get("name", "")).strip()
     link = str(data.get("link", "")).strip()
     description = str(data.get("description", "")).strip()
     if not name:
         return None, "Bitte gib einen Namen ein."
+    if data.get("price") in (None, ""):
+        return None, "Bitte gib einen Preis ein."
+    price = parse_price(data.get("price"))
+    if price is None:
+        return None, "Der Preis ist ungültig (z. B. 29,99)."
     if len(name) > MAX_LEN["name"] or len(link) > MAX_LEN["link"] or len(description) > MAX_LEN["description"]:
         return None, "Einer der Texte ist zu lang."
     if link and not link.lower().startswith(("http://", "https://")):
         return None, "Der Link muss mit https:// beginnen."
-    return {"name": name, "link": link, "description": description}, None
+    return {"name": name, "price": price, "link": link, "description": description}, None
 
 
 class Handler(SimpleHTTPRequestHandler):

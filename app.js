@@ -5,6 +5,14 @@
   // Auf GitHub Pages ist die Liste nur zum Anschauen.
   const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   const isSafeUrl = (url) => /^https?:\/\//i.test(url);
+  const priceFormat = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' });
+  const formatPrice = (value) => (typeof value === 'number' ? priceFormat.format(value) : 'Preis fehlt');
+
+  // "29,99" oder "29.99" -> 29.99; null bei ungültiger Eingabe
+  function parsePrice(text) {
+    const n = Number(String(text).replace(/\s|€/g, '').replace(',', '.'));
+    return Number.isFinite(n) && n > 0 && n <= 100000 ? Math.round(n * 100) / 100 : null;
+  }
   const MAX_SOURCE_BYTES = 15 * 1024 * 1024;
 
   const listEl = document.getElementById('wish-list');
@@ -64,7 +72,11 @@
 
     const title = document.createElement('h3');
     title.textContent = wish.name;
-    li.append(title);
+
+    const price = document.createElement('p');
+    price.className = 'price';
+    price.textContent = formatPrice(wish.price);
+    li.append(title, price);
 
     if (wish.description) {
       const desc = document.createElement('p');
@@ -184,6 +196,7 @@
       form.elements.name.value = wish.name;
       form.elements.link.value = wish.link || '';
       form.elements.description.value = wish.description || '';
+      form.elements.price.value = typeof wish.price === 'number' ? String(wish.price).replace('.', ',') : '';
       if (wish.image) showPreview(wish.image);
     } else {
       editingId = null;
@@ -232,13 +245,17 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const data = new FormData(form);
+    const priceText = String(data.get('price') || '').trim();
     const fields = {
       name: String(data.get('name') || '').trim(),
+      price: parsePrice(priceText),
       link: String(data.get('link') || '').trim(),
       description: String(data.get('description') || '').trim(),
     };
 
     if (!fields.name) return showError('Bitte gib einen Namen ein.');
+    if (!priceText) return showError('Bitte gib einen Preis ein.');
+    if (fields.price === null) return showError('Der Preis ist ungültig (z. B. 29,99).');
     if (fields.link && !isSafeUrl(fields.link)) return showError('Der Link muss mit https:// beginnen.');
 
     submitBtn.disabled = true;
