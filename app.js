@@ -198,7 +198,7 @@
       form.elements.name.value = wish.name;
       form.elements.link.value = wish.link || '';
       form.elements.description.value = wish.description || '';
-      form.elements.price.value = typeof wish.price === 'number' ? String(wish.price).replace('.', ',') : '';
+      form.elements.price.value = typeof wish.price === 'number' ? priceFormat.format(wish.price) : '';
       if (wish.image) showPreview(wish.image);
     } else {
       editingId = null;
@@ -231,6 +231,12 @@
     clearImageInput();
     previewImg.removeAttribute('src');
     previewWrap.hidden = true;
+  });
+
+  // Nach dem Verlassen des Preisfelds wird "29,99" automatisch zu "29,99 €" formatiert.
+  form.elements.price.addEventListener('blur', () => {
+    const price = parsePrice(form.elements.price.value);
+    if (price !== null) form.elements.price.value = priceFormat.format(price);
   });
 
   addBtn.addEventListener('click', () => openDialog());
