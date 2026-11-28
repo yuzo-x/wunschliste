@@ -23,7 +23,7 @@ MAX_LEN = {"name": 120, "link": 500, "description": 1000}
 
 def read_wishes():
     try:
-        with open(DATA_FILE, encoding="utf-8") as f:
+        with open(DATA_FILE, encoding="utf-8-sig") as f:
             return json.load(f).get("wishes", [])
     except FileNotFoundError:
         return []
