@@ -55,6 +55,22 @@
       "link": "https://www.amazon.de/PARENT-ARCTIC-P12-RGB-Packs/dp/B0DJD8MJ5S?th=1",
       "description": "pc lüfter pro dreier pack sind es 25.99 aber würde mir eher 3 von den dreierpacks wünschen also um die 75euro",
       "image": "data/images/fe53ca0a48.jpg"
+    },
+    {
+      "id": "e1782a46c5",
+      "name": "Mikrofon Set",
+      "price": 80.99,
+      "link": "https://www.amazon.de/MAONO-Tipp-zu-Stummschaltung-Kopfhöreranschluss-Verstärkungsknopf-Lautstärkeregler-PD200X-Schwarz/dp/B0CN493YHF?th=",
+      "description": "MAONO XLR/USB Dynamisches Mikrofon Set, RGB Podcast Mikrofon mit Arm, Software, Stummschalttaste, Gain-Regler, für PC Gaming, Streaming, Aufnahme, PS4/5 Mac Mixer usw PD200XS Schwarz",
+      "image": "data/images/e1782a46c5.jpg"
+    },
+    {
+      "id": "84c27eebda",
+      "name": "Coiled Aviator Cable USB-C – Schwarz",
+      "price": 15.99,
+      "link": "https://keyoo-keyboards.de/produkt/coiled-aviator-cable-schwarz/",
+      "description": "2-teiliges sleeved Kabel mit GX12-5P Kupplung, inkl. USB-C zu USB-A Adapter und Mantelwellenfilter \nMerkmale:\n2-teilges sleeved Cable aufwändig gewickelt\nhochwertige schwarzes Nylongewebe\nAviator-Anschluss: 5-polig (GX12)\nVerbindungstyp: USB-C-Kabel auf-USB-A (Mini USB)\nAnschlussart: Gerade\nSpulenlänge: 14 cm\nGerades Kabel(Abg.) Länge: 94 cm\nGesamtlänge: ca. 108 cm",
+      "image": "data/images/84c27eebda.jpg"
     }
   ]
 }
